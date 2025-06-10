@@ -1,0 +1,15 @@
+﻿.ip_container {
+  /*border: 1px inset #999;*/
+  border: none;
+}
+.ip_octet {
+  color: #043473;
+  border: 0 none;
+  font-size: 12pt;
+  margin: 3px 0 0 7px;
+  text-align: center;
+  width: 2em;
+}
+.ip_cidr {
+  width: 1.5em;
+}

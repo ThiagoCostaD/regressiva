@@ -1,0 +1,257 @@
+/* 
+EPTV Sul de Minas
+Desenvolvedor: Welber Castilho
+Departamento: Engenharia
+Versão: 1.1
+Data: 28/07/2013
+----------------
+CSS Página Index 
+*/
+
+* { border: 0; margin: 0; padding: 0; outline: 0; }
+body { background-color:#fff; color: #555; font: 12pt/18px Arial,Tahoma,Sans-Serif; }
+body a { color: #555; text-decoration: none; outline: 0;}
+body a:hover { text-decoration:none; cursor:pointer; }
+body .esq { float: left; }
+body .dir { float: right; }
+body .oculto { display: none; }
+.cnt { width: 811px; margin: auto; }			/* container geral */
+
+/* Botões */
+.btn { float: left; background-color: #34495E; border-radius: 4px; height: 38px; } 
+.btn:hover { background-color: #486684; cursor: pointer; }
+.btn:active { background-color: #34495E; cursor: pointer; }
+
+/* Botão Adicionar */
+.btn.add { width: 135px; }
+.btn.add .mais { float: left; margin: 10px 0 0 9px; font-size: 23px; color: #fff; }
+.btn.add .sep { float: left; width: 1px; height: 38px; margin-left: 7px; background-color: #263646; }
+.btn.add .txt { float: left; margin: 10px 0 0 15px; font-family: Georgia; font-size: 14px; font-weight: bold; color: #fff; }
+
+/* Botão Salvar */
+.btn.salvar { float: right; color: #fff; font-size: 11pt; font-family: georgia; font-weight: bold;  padding: 0 23px; text-align: center; line-height: 38px; }
+
+/* Botão Sair */
+.btn.sair { float: right; background-color: #C0392B;  border-radius: 2px 2px 2px 2px; color: #fff; padding: 1px 10px; margin-top: 4px; text-align: center; width: auto; height: auto;  font-size: 10pt; font-weight: bold; }
+.btn.sair:hover { background-color: #E74C3C; cursor: pointer; }
+
+/* Botão Voltar */
+.voltar { float: left; width: 23px; height: 15px; background: url(../imgs/voltar.png) 0 0 no-repeat; margin: 11px 0 0 146px; cursor: pointer; }
+.voltar:active { background-position: 0 -15px; }
+
+
+
+/* Tabela */
+table { float: left; width: 811px; border: 1px solid #2C3E50; clear: left; margin-top: 20px; }
+
+/* Tabela Título */
+caption { text-align: left; border: 1px solid #2C3E50; color: #34495E; font-size: 15pt; font-weight: bold; line-height: 50px; height: 50px; padding-left: 50px; }
+
+/* Tabela Cabeçalho */
+thead tr td { background-color: #2C3E50; color: #1ABC9C; font-weight: bold; height: 30px; padding: 0 5px; }
+
+/* Tabela Corpo */
+tbody tr td { border-bottom: 1px solid #2C3E50; padding: 0 5px; height: 28px; }
+tbody tr { background-color: #BDC3C7; color: #2C3E50; }
+tbody tr:hover { background-color: #1ABC9C; color: #fff; cursor: pointer; }
+
+/* Tabela Rodapé */
+tfoot tr td { background-color: #2C3E50; border: 10px solid #2C3E50; }
+
+/* Tabela Colunas */
+tr.cor { background: #ECF0F1; }		/* linha zebrada da tabela */
+tr.inativo { color: #999999; }		/* linha para alunos ou profissionais inativos */
+
+/* Tabela Linhas */
+td.col-grande { width: 480px; } 
+td.col-medio { width: 200px; } 
+td.col-pequeno { width: 25px; }
+td.col-data { width: 100px; }
+td.col-horario { width: 80px; }
+td.col-centro { text-align:center; }
+
+/* Container Tabela */
+.tabela { float: left; width: 100%; height: auto; margin-top: 20px; border: 1px solid #34495E; }
+.scrool { float: left; width: 696px; height: 979px; margin-left: 115px; overflow: auto; }
+
+.tabela table { border: none; margin-top: 0; border-spacing: 1px; }
+.tabela table caption{ border: none; border-bottom: 1px solid #34495E; }
+.tabela tbody tr:hover { background-color: #fff; color: #2C3E50; cursor: default;}
+
+/* Cabeçalho Horizontal da Tabela da Agenda */
+#cabecalhoHorizontal { clear: left; float: left; margin-top:0; }
+#cabecalhoHorizontal td { text-align: center; min-width: 163px; height: 30px; }
+
+/* Cabeçalho Vertical da Tabela da Agenda */
+#cabecalhoVertical {  margin-top: -979px; position: relative; top: 0; width: 116px; z-index: 5; }
+#cabecalhoVertical td { text-align: center; width: 100px; height: 30px; }
+#cabecalhoVertical td.first {   }
+#cabecalhoVertical td.last {	height: 49px; }
+
+/* Matriz com os dados da Tabela da Agenda */
+#dados { margin-top: -1px; margin-bottom: -1px; z-index: 2; border-spacing:1px; }
+#dados td { background-color: white; text-align: center;	min-width: 161px; width: 161px;	border: 1px solid; border-collapse:separate; border-spacing: 1px; height: 28px; min-height: 28px; max-height: 28px; }
+#dados td:hover { background-color: #1ABC9C; cursor: pointer; min-width: 161px; width: 161px; height: 28px; }
+
+/* Ícones Editar, Excluir e Associar Tabela  */
+.edit { float: left; width: 23px; height: 24px; background: url(../imgs/editar.png) 0 0 no-repeat; }		/* ícone editar */
+.del { float: left; width: 21px; height: 21px; background: url(../imgs/delete.png) 0 0 no-repeat; }		/* ícone excluir */
+.grup { float: left; width: 24px; height: 24px; background: url(../imgs/grupo.png) 0 0 no-repeat; }		/* ícone associar */
+.edi, .del, .grup:hover { cursor: pointer; }
+
+/* Paginação */
+.pag { float: left; width: 100%; height: 25px; margin-top: 14px; }
+.pag .setas { float: left; width: 25px; height: 25px; background: url(../imgs/setas-paginacao.png) 0 0 no-repeat; margin-right: 1px; }		
+.pag .setas:hover { cursor: pointer; }
+.pag .setas.s1 { background-position: 0 0; }																									/* seta anterior */
+.pag .setas.s1:hover { background-position: 0 -26px; } 																						/* seta anterior */
+.pag .setas.s2 { background-position: -26px 0; } 																							/* seta próximo */
+.pag .setas.s2:hover { background-position: -26px -26px; } 																					/* seta próximo */
+.pag .setas.s3 { background-position: -52px 0; } 																							/* seta início */
+.pag .setas.s3:hover { background-position: -52px -26px; } 																					/* seta início */
+.pag .setas.s4 { background-position: -78px 0; } 																							/* seta fim */
+.pag .setas.s4:hover { background-position: -78px -26px; } 																					/* seta fim */
+.pag .numeros { float: left; width: auto; height: 25px; background-color: #2D2C2F; margin-right: 1px; padding: 0 15px; }						/* container com os números da paginação  */
+.pag .num { float: left; width: auto; height: 25px; color: #ccc; font-size: 11pt; line-height:25px; padding: 0 5px; text-align: center; }	/* números da paginação */
+.pag .num:hover { color: #1ABC9C; cursor: pointer; }
+.pag .num.sel { background-color: #1ABC9C; color: #2C3E50; }
+
+/* Formulários */
+.frm { float: left; width: 732px; height: auto; margin-left: 39px; }
+.frm .linha { float: left; width: 100%; height: auto; margin-bottom: 20px; }																							/* container de cada linha do formulário */
+.frm .linha.espacado { margin-top: 20px; }
+.frm .textbox, .combobox { float: right; height: 31px; border: 2px solid #34495E; color: #34495E; }																	/* div container do input */		
+.frm .textbox.sel, .combobox.sel { border-color: #2ECC71; color: #2ECC71; }																							/* div container do input */
+.frm .textbox.alt, .combobox.alt { border-color: #E74C3C; color: #E74C3C; }
+.frm .textbox.sembordas { border: none; }																							/* div container do input */
+.frm .enorme { width: 538px; height: 150px; }																														/* div container do input textarea */
+.frm .maior { width: 538px; }																																		/* div container do input */
+.frm .medio { width: 380px; margin-right: 158px; }																													/* div container do input */
+.frm .menor { width: 148px; margin-right: 390px; }																													/* div container do input */
+.frm .cpf { margin-right: 158px; }																																	/* div container do input cpf */
+.frm .rg { margin-right: 28px; }																																		/* div container do input rg */
+.frm .mes { margin-right: 28px; }																																	/* div container do input mes */
+.frm .ano { margin-right: 98px; }																																	/* div container do input ano */
+.frm .numero { width: 49px; margin-right: 0; }
+.frm .faltam { margin-right:0; }																														/* div container do input numero */
+.frm .quantidade { width: 49px; margin-right: 488px; }																			
+.frm .endereco { margin-right: 28px; }	
+.frm .credito { margin-right: 170px; }
+.frm .cheque { margin-right: 178px; }
+.frm .prazo { margin-right: 166px; }																																/* div container do input endereco */
+.frm .disable { background-color: #F4F6F6; border-color: #D5DBDB; }																									/* div container do input disable */
+.frm .disable > input { color: #999; }																																	/* input filho do div container disable */
+.frm .profissional, .frm .aluno { margin-right: 16px; }																												/* div container do input profissional e aluno */
+.frm  img { float: right; margin: 5px 116px 0 0; }																													/* ícone adicionar  */
+.frm img:hover { cursor: pointer; }																																	/* ícone adicionar  */
+.frm .label { float: right; color: #34495E; margin: 8px 20px 0 0; text-align: center; }																									/* label */
+.frm .label.sel { color: #2ECC71; }																																	/* label */
+.frm .label.alt { color: #E74C3C; }																																	/* label */
+.frm input, .frm select, .frm textarea { float: left; border: none; background-color:transparent; color: #34495E; font-family: Arial; font-size: 12pt; padding: 5px; }	/* input, select e textarea do formulário */
+.frm .enorme > textarea { width: 528px; max-width: 528px; min-width: 528px; max-height: 150px; min-height: 150px; height: 150px; padding: 0 8px; }						/* textarea */
+.frm .maior > input { width: 528px; }																																	/* input */
+.frm .maior > select { width: 539px; }
+.frm .medio > input  { width: 370px; }
+.frm .medio > select { width: 380px; }
+.frm .menor > input { width: 138px; }
+.frm .menor > select { width: 148px; }
+.frm .menor > input.txtNascimento, .frm .menor > input.txtData { width: 88px; padding: 6px 30px; }
+.frm .menor > input.txtHorario { width: 48px; padding: 6px 50px; }
+/*.frm .menor > input.txtHorario { width: 76px; padding: 6px 36px; }*/
+.frm .menor > input.txtRG { width: 84px; padding: 6px 32px; }
+.frm .menor > input.txtCPF { width: 114px; padding: 6px 17px; }
+.frm .numero > input, .frm .quantidade > input { width: 39px; }
+.frm .seta-combo { float: right; width: 18px; height: 9px; background: url(../imgs/seta-combobox.png) 0 0 no-repeat; margin: 12px 12px 0 0 }	 						/* seta do combobox */	
+.frm .txtFaltam { color: #c0392b; font-weight: bold; }
+.frm .txtTotalPagar , .frm .txtTotalVenda, .frm .txtTroco, .frm .txtSubtotal{ color: #27ae60; font-weight: bold; }						
+
+/* Topo */
+#top { float: left; width: 100%; height: 30px; background-color: #2980B9; }
+
+/* Usuário */
+#user { float: left; width: 100%; height: 57px; margin-top: 15px;  }
+#user .fnd { float: right; height: 57px; border-radius: 6px; background-color: #EDEFF1; margin: 0 43px 0 0; padding: 0 17px; }
+#user .cont-img { float: left; width: 27px; height: 47px; margin-right: 15px; }
+#user .cont-user { float: left; height: auto; }
+#user .img { float: left; margin: 16px 0 0 0; }
+#user .user1 { float: left; margin: 7px 0 0 0; font-size: 12pt; color: #67666B; font-weight: bold; }
+#user a { float: left; clear: left; margin: 7px 0 0 0; font-size: 12pt; color: #2ECC71; }
+#user a:hover { text-decoration: underline; }
+
+/* Cabeçalho */
+#cab { float: left; width: 100%; height:94px; }
+
+/* Menu */
+#mnu { float: right; width: 100%; height: 50px; border-radius: 6px; margin-top: 44px; background-color: #34495E; }
+#mnu .mnu { float: left; height: 50px; font-size: 12pt; margin-left: 20px; padding: 0 15px; background-color: transparent; line-height: 50px; color: #fff; text-align: center; }
+#mnu .mnu:hover { color: #1ABC9C; cursor: pointer; }
+#mnu .mnu.sel { background-color: #1ABC9C; }
+#mnu .mnu.sel:hover { color: #fff; }
+/*#mnu .mnu.m1 { width: 69px; }
+#mnu .mnu.m2 { width: 139px; }
+#mnu .mnu.m3 { width: 79px; }
+#mnu .mnu.m4 { width: 109px; }*/
+
+/* Corpo */
+#crp { float: left; width: 100%; margin: 50px 0 20px 0; height: auto; }
+
+/* Rodapé */
+#rod { float: left; width: 100%; height: auto; background-color: #EDEFF1; }
+#rod .ani { float: right; width: 263px; height: 203px; background-color: #E67E22; border: 1px solid #35495E; }
+#rod .ani .cab { float: left; width: 100%; height: 30px; background-color: #D35400; border-bottom: 1px solid #35495E; color: #fff; font-size: 11pt; font-weight: bold; text-align: center; line-height: 30px; }
+#rod .ani .crp { float: left; width: 100%; height: 153px; }
+#rod .ani .rod { float: left; width: 100%; height: 20px; }
+#rod .set-ani { float: left; width: 18px; height: 9px; background: url(../imgs/setas-aniversariantes.png) 0 0 no-repeat; margin: 6px 0 0 12px; } 
+#rod .set-ani.s1 { background-position: -20px 0; }
+#rod .set-ani.s1:hover { background-position: -20px -10px; cursor: pointer; }
+#rod .set-ani.s2 { background-position: 0 0; }
+#rod .set-ani.s2:hover { background-position: 0 -10px; cursor: pointer; }
+#rod .ani ul { float: left; list-style: none; padding: 6px; }																											/* lista */
+#rod .ani li { float: left; width: 100%; height: 26px; border-bottom: 1px solid #FFFFFF; color: #FFFFFF; font-size: 10pt; font-weight: bold; margin-bottom: 2px; }		/* lista */
+#rod .ani li:hover { color: #34495E; cursor: pointer; }																												/* lista */
+#rod .ani li > a { float: right; width: 18px; height: 16px; background: url(../imgs/aniversario-email.png) 0 0 no-repeat; }												/* lista enviar email */
+#rod .ani li > a:hover { background-position: 0 -16px; cursor: pointer; }																								/* lista enviar email*/
+#rod .email, #rod .interatu { float: left; margin: 22px 0 0 17px; }																									/* imagem com as informações ddo email da interatu */
+#rod .interatu { float: left; margin-left: 88px; }																													/* logomarca interatu */
+
+ /* Input Pesquisa */
+.textbox-pesquisa { float: right; width: 148px; height: 31px; border: 2px solid #34495E; border-right:none; color: #34495E; margin-top: 3px; }	
+.textbox-pesquisa > input { float: left; width: 138px; padding: 6px 5px; border: none; background-color:transparent; color: #34495E; font-family: Arial; font-size: 12pt; }
+.pes { float: right; width: 30px; height: 31px; background-color: #34495E; border: 2px solid #34495E; margin-top: 3px; }
+.pes:hover { background-color: #486684; cursor: pointer; }
+.pes:active { background-color: #34495E; }
+.pes > img { float: left; margin: 8px 0 0 6px; } 
+
+/* Clientes */
+#clientes caption { background: #1ABC9C url(../imgs/aluno.png) 0 0 no-repeat;  }
+
+/* Profissionais */
+#profissionais  caption { background: #1ABC9C url(../imgs/profissional.png) 0 0 no-repeat;  }
+
+/* Serviços */
+#servicos  caption { background: #1ABC9C url(../imgs/servicos.png) 0 0 no-repeat; }
+#servicos table.tab-grupo { margin-top:0; }
+
+/* Agenda */
+#agenda  caption { background: #1ABC9C url(../imgs/agenda.png) 0 0 no-repeat; }
+#agenda img.calendario { float: right; margin: 7px 10px 0 0; }
+#agenda .textbox-agenda { float: right; width: 148px; height: 31px; border: 2px solid #34495E; color: #34495E; margin-top: 3px; }	
+#agenda .textbox-agenda > input { float: left; width: 88px; padding: 6px 30px; border: none; background-color:transparent; color: #34495E; font-family: Arial; font-size: 12pt; }
+
+/* Comandas */
+#comandas caption { background: #1ABC9C url(../imgs/comanda.png) 0 0 no-repeat;  }
+#comandas img.calendario { float: right; margin: 7px 10px 0 0; }
+#comandas .textbox-agenda { float: right; width: 148px; height: 31px; border: 2px solid #34495E; color: #34495E; margin-top: 3px; }	
+#comandas .textbox-agenda > input { float: left; width: 88px; padding: 6px 30px; border: none; background-color:transparent; color: #34495E; font-family: Arial; font-size: 12pt; }
+#comandas .comanda-servicos { margin-top: 0; }
+#comandas table.comanda-servicos caption { background: #1ABC9C url(../imgs/servicos.png) 0 0 no-repeat; }
+
+/* Financeiro */
+#financeiro  caption { background: #1ABC9C url(../imgs/financeiro.png) 0 0 no-repeat; }
+#financeiro .abas { float: left; width: 100%; height: 38px; border-bottom: 2px solid #34495E; margin-bottom: 35px; }
+#financeiro .abas .aba { float: left; width: 285px ; height: 38px; background: url(../imgs/abas-financeiro.jpg) 0 0 no-repeat; }		/* container das abas */
+#financeiro .abas .aba.pgs { background-position: 0 0; }																				/* aba pagamentos selecionada */
+#financeiro .abas .aba.grf { background-position: 0 -39px; } 																			/* aba gráfico selecionado */
+#financeiro .abas .aba a { float: left; width: 142px; height: 38px; } 																/* link posicionado dentro da aba */
+
+
