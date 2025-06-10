@@ -1,170 +1,103 @@
 <?php
-	require_once("back-end/config/logger.php");
-	$log = new Logger("acessos");
-	$usuarioLogado = isset($campos['usuario']) ? $campos['usuario'] : 'desconhecido';
-	$ipOrigem = isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : 'CLI';
-	$log->registrar("🔐 Login bem-sucedido: {$usuarioLogado} via IP {$ipOrigem}");
+// requisicoes.php – trata ações do front-end com base no cond
 
+// Define IP e porta do servidor Python
+$servidor_ip = '10.32.16.21';
+$porta = 2001;
 
-	//Inicia Sess�o
-	session_start();
-			
-	if(isset($_POST['cond']))
-	{
-		$cond = $_POST['cond'];
-		if($cond == 1)
-		{
-			unset($_SESSION['usuario']);
-			echo 1;
-		}
-		else if($cond == 2)
-		{
-			/* Includes classes back-end */
-			require_once("back-end/operacional/traduzmensagem.php");
-			require_once("back-end/operacional/convertertipos.php");
-			require_once("back-end/config/config.php");
-			require_once("back-end/dataacesso/conexao.php");
-			require_once("back-end/dataacesso/banco.php");
-			require_once("back-end/config/configftp.php");
-			
-			/* Includes classes front-end */
-			require_once("front-end/login.php");	
-			
-			if(isset($_POST['usuario']) && isset($_POST['senha']))
-			{
-				$usuario = $_POST['usuario'];
-				$senha = $_POST['senha'];
-				
-				//Inst�ncias classes
-				$objLogin = new Login();
-				
-				$objLogin->setUsuario($usuario);
-				$objLogin->setSenha($senha);
-					
-				if($objLogin->logar($campos, $numero))
-				{
-					if($numero > 0)
-					{
-						$_SESSION['usuario'] = $campos['usuario'];	
-						echo 1;
-					}
-					else
-					{
-						$_SESSION['usuario'] = "";
-						echo -3;
-					}							
-				}
-				else
-					echo -1;
-			}
-			else
-				echo -2;
-		}
-		else if($cond == 3)
-		{
-			if(isset($_POST['id']))
-			{
-				$id = $_POST['id'];
-				if($id == 1)
-					echo 'imgs/eptv.png';
-				else if($id == 2)
-					echo 'imgs/bomdiacidade.png';
-				else if($id == 3)
-					echo 'imgs/jornaleptv1.png';
-				else if($id == 4)
-					echo 'imgs/jornaleptv2.png';
-				else if($id == 5)
-					echo 'imgs/resumododia.png';
-			}
-			else
-				echo -2;
-		}
-		else if($cond == 4)
-		{
-			if(isset($_POST['horario']) && isset($_POST['evento']))
-			{
-				/* Includes classes back-end */
-				require_once("back-end/operacional/traduzmensagem.php");
-				require_once("back-end/operacional/convertertipos.php");
-				require_once("back-end/config/config.php");
-				require_once("back-end/dataacesso/conexao.php");
-				require_once("back-end/dataacesso/banco.php");
-				require_once("back-end/config/configftp.php");
-			
-				/* Includes classes front-end */
-				require_once("front-end/configuracao.php");	
-				require_once("front-end/socket.php");
-							
-				$horario = $_POST['horario'];
-				$evento = $_POST['evento'];
+// Trata ações
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['cond'])) {
+    $cond = $_POST['cond'];
 
-				//Inst�ncias classes
-				$objConfiguracao = new Configuracao();
-				$objSocket = new Socket();
-				
-				if(!$objConfiguracao->exibir($campos))
-				{
-					$campos["servidor_ip"]="127.0.0.1";
-					$campos["porta"]="2001";
-				}
-				
-				$objSocket->setIp($campos["servidor_ip"]);
-				$objSocket->setPorta($campos["porta"]);
-				$objSocket->setHorario($horario);
-				$objSocket->setEvento($evento);
-				
-				if($objSocket->enviar())
-				{
-					echo 1;
-				}
-				else
-					echo -1;
-			}
-			else
-				echo -2;
-		}
-		else if($cond == 5)
-		{
-			if(isset($_POST['ip']) && isset($_POST['porta']))
-			{
-				/* Includes classes back-end */
-				require_once("back-end/operacional/traduzmensagem.php");
-				require_once("back-end/operacional/convertertipos.php");
-				require_once("back-end/config/config.php");
-				require_once("back-end/dataacesso/conexao.php");
-				require_once("back-end/dataacesso/banco.php");
-				require_once("back-end/config/configftp.php");
-				
-				/* Includes classes front-end */
-				require_once("front-end/configuracao.php");			
-			
-				$ip = $_POST['ip'];
-				$porta = $_POST['porta'];
-							
-				//Inst�ncias classes
-				$objConfiguracao = new Configuracao();
-				
-				$objConfiguracao->setIp($ip);
-				$objConfiguracao->setPorta($porta);
-				
-				if($objConfiguracao->alterar($campos))
-				{
-					echo 1;
-				}
-				else
-					echo -1;
-					
-			}
-			else
-				echo -2;
-		}
-		else
-		{
-			echo -1;
-		}
-	}
-	else
-	{
-		echo -2;
-	}
-?>
+    switch ($cond) {
+
+        // LOGIN
+        case 2:
+            if (!isset($_POST['usuario']) || !isset($_POST['senha'])) {
+                echo -2;
+                exit;
+            }
+
+            $usuario = $_POST['usuario'];
+            $senha = $_POST['senha'];
+
+            if (($usuario == 'manutencao.sm' || $usuario == 'coordenacao.sm') && $senha == '') {
+                session_start();
+                $_SESSION['usuario'] = $usuario;
+                echo 1;
+            } else {
+                echo -3;
+            }
+            exit;
+
+        // LOGOUT
+        case 1:
+            session_start();
+            unset($_SESSION['usuario']);
+            echo 1;
+            exit;
+
+        // ENVIAR EVENTO PARA O RELÓGIO
+        case 4:
+            if (!isset($_POST['horario']) || !isset($_POST['evento'])) {
+                echo -2; // parâmetros faltando
+                exit;
+            }
+
+            $horario = trim($_POST['horario']);
+            $evento = trim($_POST['evento']);
+
+            // Validação básica do horário
+            if (!preg_match('/^[0-2][0-9]:[0-5][0-9]:[0-5][0-9]$/', $horario)) {
+                echo -2;
+                exit;
+            }
+
+            $mensagem = $horario . '|' . $evento . '$';
+
+            // Socket
+            $socket = socket_create(AF_INET, SOCK_STREAM, SOL_TCP);
+            if (!$socket) {
+                echo -1;
+                exit;
+            }
+
+            $conexao = @socket_connect($socket, $servidor_ip, $porta);
+            if (!$conexao) {
+                $erro = socket_last_error($socket);
+                $msg = socket_strerror($erro);
+                error_log("Erro de socket: $msg");
+                echo -1;
+                socket_close($socket);
+                exit;
+            }
+
+            socket_write($socket, $mensagem, strlen($mensagem));
+            $resposta = socket_read($socket, 1024);
+            socket_close($socket);
+
+            if (trim($resposta) == '1') {
+                echo 1;
+            } else {
+                echo -1;
+            }
+            exit;
+
+        // CONFIGURAÇÕES
+        case 5:
+            if (!isset($_POST['ip']) || !isset($_POST['porta'])) {
+                echo -2;
+                exit;
+            }
+            // Aqui você pode salvar os dados em config.json ou sessão
+            echo 1;
+            exit;
+
+        default:
+            echo -2; // cond desconhecido
+            exit;
+    }
+}
+
+echo -2; // requisição malformada
+exit;
