@@ -2,14 +2,14 @@
 /**
  * socket.php (compatível com PHP 5.3+)
  *
- * 1) Conecta-se ao servidor Python em 10.32.16.21:2001
+ * 1) Conecta-se ao servidor Python em 172.29.100.26:2001
  * 2) Recebe via POST os campos "horario" e "evento"
  * 3) Envia a string "HH:MM:SS|Evento$" para o Python
  * 4) Retorna o reply do Python em formato JSON
  */
 
 // ENDEREÇO E PORTA do servidor Python
-$host = '10.32.16.21'; // ou "127.0.0.1" se estiver na mesma máquina
+$host = '172.29.100.26'; // ou "127.0.0.1" se estiver na mesma máquina
 $port = 2001;
 
 // RECEBE via POST (application/x-www-form-urlencoded)

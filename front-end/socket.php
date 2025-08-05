@@ -2,7 +2,7 @@
 // socket.php – compatível com PHP 5.3+
 
 // 1) CONFIGURAÇÃO DO HOST E PORTA do servidor Python
-$host = '10.32.16.21';  // IP do servidor onde o Python está rodando
+$host = '172.29.100.26';  // IP do servidor onde o Python está rodando
 $port = 2001;           // Porta que o servidor Python escuta
 
 // 2) RECEBE via POST os dados enviados

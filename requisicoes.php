@@ -2,7 +2,7 @@
 // requisicoes.php – trata ações do front-end com base no cond
 
 // Define IP e porta do servidor Python
-$servidor_ip = '10.32.16.21';
+$servidor_ip = '172.29.100.26';
 $porta = 2001;
 
 // Trata ações
@@ -21,7 +21,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['cond'])) {
             $usuario = $_POST['usuario'];
             $senha = $_POST['senha'];
 
-            if (($usuario == 'manutencao.sm' || $usuario == 'coordenacao.sm') && $senha == '') {
+            // Defina as senhas corretas
+            if ($usuario == 'manutencao.sm' && $senha == 'senha123') {
+                session_start();
+                $_SESSION['usuario'] = $usuario;
+                echo 1;
+            } else if ($usuario == 'coordenacao.sm' && $senha == 'coordsm') {
                 session_start();
                 $_SESSION['usuario'] = $usuario;
                 echo 1;
